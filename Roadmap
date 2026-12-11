@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OT Security & Automation 2-Year Roadmap Tracker</title>
+<meta name="claude:search" content="Dashboard pelacak progres belajar 2 tahun untuk otomasi industri (PLC, SCADA) dan keamanan siber OT. Berisi roadmap 4 fase dengan checklist, catatan mingguan metode Feynman, dan arsitektur tugas akhir SECU-FLOW 4.0. Tema gelap industrial, data tersimpan di browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b1220;--panel:#111b2e;--panel2:#16233a;--line:#233350;--txt:#e4ebf5;--mute:#8a9bb6;--cy:#22d3ee;--em:#34d399;--am:#fbbf24;--rd:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 'IBM Plex Sans',system-ui,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at top,rgba(11,18,32,.55),var(--bg) 75%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.4rem,4vw,2.1rem);margin:0 0 4px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:0;font-weight:600}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.sub{color:var(--mute);margin:0 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.big{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.big b{font-size:2.6rem;font-weight:500;color:var(--cy)}
+.bar{height:10px;background:var(--panel2);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--em));transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:4px;padding:12px 14px}
+.stat.e{border-left-color:var(--em)}.stat.a{border-left-color:var(--am)}
+.stat small{color:var(--mute);display:block}
+.stat b{font-size:1.25rem;font-weight:500}
+.stat .d{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:.78rem;color:var(--mute)}
+.stat input{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:3px;padding:1px 4px;font:inherit;font-size:.78rem}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+nav button{background:none;border:0;color:var(--mute);padding:10px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--cy);border-bottom-color:var(--cy)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.phase{margin-bottom:12px}
+.phase.active{border-color:var(--cy)}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+.tag{font-size:.78rem;padding:2px 8px;border-radius:3px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.act{color:var(--cy);border-color:var(--cy)}.tag.ok{color:var(--em);border-color:var(--em)}
+.ph .t{color:var(--mute);font-size:.85rem}
+.pbody{margin-top:12px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+.item input[type=checkbox]{appearance:none;flex:none;width:20px;height:20px;margin-top:2px;border:1.5px solid var(--mute);border-radius:3px;cursor:pointer;display:grid;place-content:center}
+.item input:checked{background:var(--em);border-color:var(--em)}
+.item input:checked::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item.done span{color:var(--mute);text-decoration:line-through}
+.item .x{margin-left:auto;background:none;border:0;color:var(--mute);cursor:pointer;font-size:1.1rem}
+.add{display:flex;gap:8px;margin-top:10px}
+input[type=text],input[type=url],textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:4px;padding:8px 10px;font:inherit}
+textarea{min-height:70px;resize:vertical}
+.btn{background:var(--cy);color:#04202a;border:0;border-radius:4px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.g{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:500}
+.grid2{display:grid;gap:10px}
+label{font-size:.85rem;color:var(--mute);display:block;margin-bottom:3px}
+.note{margin-top:10px}.note h3{margin:0 0 6px;font-size:.95rem}
+.note p{margin:4px 0;white-space:pre-wrap}.note a{color:var(--cy);word-break:break-all}
+.note .meta{color:var(--mute);font-size:.8rem}
+.layer{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px;position:relative}
+.layer+.layer{margin-top:26px}
+.layer+.layer::before{content:"▲";position:absolute;top:-21px;left:50%;transform:translateX(-50%);color:var(--cy);font-size:.8rem}
+.comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.comp{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 11px;cursor:pointer;text-align:left;color:var(--txt);font:inherit}
+.comp small{display:block;margin-top:2px}
+.s0{color:var(--mute)}.s1{color:var(--am)}.s2{color:var(--em)}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>OT Security & Automation 2-Year Roadmap Tracker</h1>
+  <p class="sub mono">PLC · SCADA · IEC 62443 · AI IDS → SECU-FLOW 4.0</p>
+
+  <div class="panel">
+    <div class="big"><b class="mono" id="pct">0%</b><span id="pctTxt" class="sub" style="margin:0"></span></div>
+    <div class="bar"><i id="pbar" style="width:0"></i></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Fase aktif</small><b id="sPhase">-</b></div>
+    <div class="stat e"><small>Modul selesai</small><b class="mono" id="sDone">0</b></div>
+    <div class="stat e"><small>Proyek GitHub terdokumentasi</small><b class="mono" id="sGh">0</b></div>
+    <div class="stat a"><small>Menuju OJT (Semester 7)</small><b class="mono" id="cOjt">-</b>
+      <div class="d">Tanggal <input type="date" id="dOjt" aria-label="Tanggal OJT"></div></div>
+    <div class="stat a"><small>Menuju sidang Tugas Akhir</small><b class="mono" id="cTa">-</b>
+      <div class="d">Tanggal <input type="date" id="dTa" aria-label="Tanggal Tugas Akhir"></div></div>
+  </div>
+
+  <nav role="tablist">
+    <button class="on" data-tab="road">Roadmap</button>
+    <button data-tab="log">Catatan mingguan</button>
+    <button data-tab="arch">SECU-FLOW 4.0</button>
+  </nav>
+
+  <section id="road"></section>
+
+  <section id="log" class="hide">
+    <div class="panel">
+      <h2>Catatan minggu ini</h2>
+      <div class="grid2" style="margin-top:10px">
+        <div><label for="nW">Minggu / tanggal</label><input type="text" id="nW" placeholder="Minggu 3 · 12 Feb 2027"></div>
+        <div><label for="nL">Apa yang dipelajari minggu ini?</label><textarea id="nL"></textarea></div>
+        <div><label for="nF">Penjelasan singkat dengan bahasa sendiri (Feynman)</label><textarea id="nF" placeholder="Jelaskan seolah ke teman yang belum pernah belajar ini…"></textarea></div>
+        <div><label for="nG">Link commit / repo GitHub</label><input type="url" id="nG" placeholder="https://github.com/…"></div>
+        <div><button class="btn" id="nAdd">Simpan catatan</button></div>
+      </div>
+    </div>
+    <div id="notes"></div>
+  </section>
+
+  <section id="arch" class="hide">
+    <p class="sub">Klik komponen untuk mengganti status: Belum, Proses, Siap. Lapis atas bergantung pada lapis di bawahnya.</p>
+    <div id="layers"></div>
+  </section>
+
+  <div class="foot">
+    <button class="btn g" id="exp">Ekspor data JSON</button>
+    <button class="btn g" id="impB">Impor data JSON</button>
+    <input type="file" id="imp" accept=".json,application/json" class="hide">
+    <button class="btn g" id="rst">Reset semua</button>
+  </div>
+  <p class="sub mono" id="msg" style="margin-top:10px" role="status"></p>
+</div>
+
+<script>
+const PH=[
+{id:'p1',n:'Fase 1',s:'Semester 4',t:'Fondasi PLC & Protokol',items:[
+ ['Install & kuasai simulator PLC gratis (CODESYS / OpenPLC)'],
+ ['Kuasai pemrograman Ladder Diagram (LD) dan Structured Text (ST)'],
+ ['Pahami protokol Modbus TCP & baca register PLC menggunakan skrip Python'],
+ ['Dokumentasikan 1 mini-project PLC + Python di GitHub',1]]},
+{id:'p2',n:'Fase 2',s:'Semester 5',t:'SCADA & Jaringan Industri',items:[
+ ['Install & buat tampilan HMI/SCADA interaktif (Ignition Maker Edition / WinCC)'],
+ ['Pahami dasar jaringan industri: IP Address, Subnetting, VLAN, dan Purdue Model'],
+ ['Analisis paket data Modbus/OPC UA menggunakan Wireshark'],
+ ['Dokumentasikan simulasi integrasi PLC + SCADA di GitHub',1]]},
+{id:'p3',n:'Fase 3',s:'Semester 6',t:'OT Cybersecurity & Simulasi Serangan',items:[
+ ['Pelajari standar keamanan sistem kontrol industri ISA/IEC 62443'],
+ ['Bangun lab virtual jaringan OT terisolasi (DMZ & Firewall industri)'],
+ ['Lakukan simulasi serangan injeksi perintah Modbus & blokir menggunakan aturan Firewall'],
+ ['Implementasi komunikasi terenkripsi menggunakan OPC UA']]},
+{id:'p4',n:'Fase 4',s:'Semester 7 & 8',t:'Integrasi AI IDS, OJT & Tugas Akhir SECU-FLOW 4.0',items:[
+ ['Kumpulkan dataset trafik jaringan Modbus normal vs anomali'],
+ ['Latih model Machine Learning (Python) untuk Intrusion Detection System (IDS)'],
+ ['Lamar OJT/Magang di System Integrator atau Vendor Otomasi (Yokogawa/Emerson/Siemens/Schneider)'],
+ ['Susun proposal & rakit prototipe Tugas Akhir "SECU-FLOW 4.0"']]}];
+PH.forEach(p=>p.items=p.items.map((x,i)=>({id:p.id+'_'+i,text:x[0],gh:!!x[1]})));
+const LAY=[
+{n:'Lapis 3 · Firewall & AI IDS',d:'Pengamanan jaringan dan deteksi anomali',c:['Firewall industri (DMZ)','Dataset trafik Modbus','Model ML IDS (Python)','Dashboard alert']},
+{n:'Lapis 2 · PLC & SCADA',d:'Kontrol logika dan antarmuka operator',c:['Program PLC (LD/ST)','HMI/SCADA','Modbus TCP / OPC UA','Switch & VLAN']},
+{n:'Lapis 1 · Mini-Plant fisik',d:'Distribusi fluida sebagai proses yang dikontrol',c:['Pompa & motor','Sensor level & flow','Valve & aktuator','Panel kontrol & wiring']}];
+const ST=['Belum','Proses','Siap'];
+const KEY='ot-roadmap-v1';
+const def=()=>({done:{},custom:{},notes:[],comps:{},open:{},ojt:'2028-08-01',ta:'2029-06-30'});
+let S=def(),mem=null;
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg('Penyimpanan browser tidak tersedia; gunakan Ekspor JSON.')}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(t){$('#msg').textContent=t}
+const all=p=>p.items.concat((S.custom[p.id]||[]));
+function stats(){
+ let tot=0,dn=0,gh=0,act=null;
+ PH.forEach(p=>{const a=all(p),d=a.filter(i=>S.done[i.id]).length;tot+=a.length;dn+=d;
+  gh+=a.filter(i=>i.gh&&S.done[i.id]).length;if(!act&&d<a.length)act=p});
+ const links=new Set(S.notes.map(n=>n.g).filter(Boolean));
+ return{tot,dn,gh:gh+links.size,act,pct:tot?Math.round(dn/tot*100):0}
+}
+function days(d){if(!d)return'-';const n=Math.ceil((new Date(d+'T00:00:00')-new Date())/864e5);return n>=0?n+' hari':'lewat '+(-n)+' hari'}
+function render(){
+ const s=stats();
+ $('#pct').textContent=s.pct+'%';$('#pbar').style.width=s.pct+'%';
+ $('#pctTxt').textContent=s.dn+' dari '+s.tot+' target selesai';
+ $('#sPhase').textContent=s.act?s.act.n+' · '+s.act.s:'Semua fase selesai';
+ $('#sDone').textContent=s.dn;$('#sGh').textContent=s.gh;
+ $('#cOjt').textContent=days(S.ojt);$('#cTa').textContent=days(S.ta);
+ $('#dOjt').value=S.ojt;$('#dTa').value=S.ta;
+ $('#road').innerHTML=PH.map(p=>{
+  const a=all(p),d=a.filter(i=>S.done[i.id]).length,isAct=s.act===p,ok=d===a.length;
+  const open=S.open[p.id]!==undefined?S.open[p.id]:isAct;
+  return `<div class="panel phase ${isAct?'active':''}"><div class="ph" data-tg="${p.id}" role="button" tabindex="0" aria-expanded="${open}">
+   <div><h2>${p.n} · ${p.s}</h2><div class="t">${p.t}</div></div>
+   <span class="tag mono ${ok?'ok':isAct?'act':''}">${d}/${a.length}</span></div>
+   <div class="bar" style="margin-top:10px;height:5px"><i style="width:${a.length?d/a.length*100:0}%"></i></div>
+   <div class="pbody ${open?'':'hide'}">${a.map(i=>`<div class="item ${S.done[i.id]?'done':''}"><input type="checkbox" data-ck="${i.id}" ${S.done[i.id]?'checked':''} aria-label="${esc(i.text)}"><span>${esc(i.text)}</span>${i.custom?`<button class="x" data-rm="${p.id}|${i.id}" aria-label="Hapus target">×</button>`:''}</div>`).join('')}
+   <div class="add"><input type="text" data-in="${p.id}" placeholder="Tambah target kustom di ${p.n}"><button class="btn" data-add="${p.id}">Tambah</button></div></div></div>`}).join('');
+ $('#notes').innerHTML=S.notes.length?S.notes.map((n,i)=>`<div class="panel note"><div class="meta mono">${esc(n.w||'Tanpa judul')} · ${esc(n.ts)}</div>
+  ${n.l?`<h3>Dipelajari</h3><p>${esc(n.l)}</p>`:''}${n.f?`<h3 style="margin-top:8px">Dengan bahasa sendiri</h3><p>${esc(n.f)}</p>`:''}
+  ${/^https?:\/\//.test(n.g||'')?`<p><a href="${esc(n.g)}" target="_blank" rel="noopener">${esc(n.g)}</a></p>`:''}
+  <button class="btn g" data-dn="${i}" style="margin-top:8px">Hapus</button></div>`).join(''):'<p class="sub" style="margin-top:12px">Belum ada catatan. Tulis ringkasan minggu pertamamu di atas.</p>';
+ let tc=0,rc=0;
+ $('#layers').innerHTML=LAY.map((l,li)=>`<div class="layer"><h2>${l.n}</h2><div class="sub" style="margin:0">${l.d}</div>
+  <div class="comps">${l.c.map((c,ci)=>{const k=li+'_'+ci,v=S.comps[k]||0;tc++;rc+=v;
+  return `<button class="comp" data-cp="${k}"><b>${c}</b><small class="mono s${v}">● ${ST[v]}</small></button>`}).join('')}</div></div>`).join('')
+  +`<div class="panel" style="margin-top:18px"><h2>Kesiapan prototipe <span class="mono" style="color:var(--em)">${Math.round(rc/(tc*2)*100)}%</span></h2><div class="bar" style="margin-top:8px"><i style="width:${rc/(tc*2)*100}%"></i></div></div>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab],[data-tg],[data-add],[data-rm],[data-dn],[data-cp]');if(!t)return;
+ const D=t.dataset;
+ if(D.tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===t));['road','log','arch'].forEach(x=>$('#'+x).classList.toggle('hide',x!==D.tab));return}
+ if(D.tg){const cur=S.open[D.tg];const s=stats();S.open[D.tg]=!(cur!==undefined?cur:s.act&&s.act.id===D.tg)}
+ if(D.add){const inp=document.querySelector(`[data-in="${D.add}"]`),v=inp.value.trim();if(!v)return;(S.custom[D.add]=S.custom[D.add]||[]).push({id:D.add+'_c'+Date.now(),text:v,custom:1});S.open[D.add]=true}
+ if(D.rm){const[p,id]=D.rm.split('|');S.custom[p]=S.custom[p].filter(i=>i.id!==id);delete S.done[id]}
+ if(D.dn!==undefined){if(!confirm('Hapus catatan ini?'))return;S.notes.splice(+D.dn,1)}
+ if(D.cp)S.comps[D.cp]=((S.comps[D.cp]||0)+1)%3;
+ save();render()});
+document.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k){S.done[k]=e.target.checked;save();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const i=e.target.dataset&&e.target.dataset.in;if(i)document.querySelector(`[data-add="${i}"]`).click();else if(e.target.dataset.tg)e.target.click()}});
+$('#dOjt').onchange=e=>{S.ojt=e.target.value;save();render()};
+$('#dTa').onchange=e=>{S.ta=e.target.value;save();render()};
+$('#nAdd').onclick=()=>{
+ const n={w:$('#nW').value.trim(),l:$('#nL').value.trim(),f:$('#nF').value.trim(),g:$('#nG').value.trim(),ts:new Date().toLocaleDateString('id-ID')};
+ if(!n.l&&!n.f&&!n.g){msg('Isi minimal satu kolom catatan.');return}
+ S.notes.unshift(n);['nW','nL','nF','nG'].forEach(i=>$('#'+i).value='');msg('Catatan tersimpan.');save();render()};
+$('#exp').onclick=()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ot-roadmap-backup.json';a.click();msg('Data diekspor. Jika unduhan tidak muncul, salin dari konsol atau coba browser lain.')};
+$('#impB').onclick=()=>$('#imp').click();
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d!=='object'||!d.done)throw 0;S=Object.assign(def(),d);save();render();msg('Data berhasil diimpor.')}catch(x){msg('File tidak valid. Pilih file JSON hasil ekspor aplikasi ini.')}};r.readAsText(f)};
+$('#rst').onclick=()=>{if(confirm('Hapus semua progres dan catatan?')){S=def();save();render();msg('Data direset.')}};
+render();
+</script>
+</body>
+</html>
